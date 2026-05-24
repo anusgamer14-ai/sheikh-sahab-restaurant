@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheikh Sahab Restaurant | Royal Taste of Karachi</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Sheikh Sahab Restaurant - Royal Taste of Karachi. Premium Biryani, BBQ, Karahi, Fast Food & Catering in Orangi Town Karachi near ZMC Nadra Office." />
+  <meta name="keywords" content="Karachi Restaurant, Biryani, BBQ, Sheikh Sahab Restaurant, Orangi Town Restaurant, Pakistani Food" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050505;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:10px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:linear-gradient(gold,#c89b3c);
+      border-radius:20px;
+    }
+
+    :root{
+      --gold:#d4af37;
+      --dark:#080808;
+      --glass:rgba(255,255,255,0.08);
+    }
+
+    /* Loader */
+    #loader{
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:#000;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:999999;
+    }
+
+    .loader-ring{
+      width:80px;
+      height:80px;
+      border:5px solid rgba(255,255,255,0.1);
+      border-top:5px solid var(--gold);
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+    }
+
+    @keyframes spin{
+      100%{transform:rotate(360deg);}
+    }
+
+    /* Navbar */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:999;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--gold);
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:30px;
+    }
+
+    nav ul li a{
+      color:#fff;
+      text-decoration:none;
+      font-size:15px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{
+      color:var(--gold);
+    }
+
+    .menu-btn{
+      display:none;
+      font-size:28px;
+      cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 20px;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      color:var(--gold);
+      margin-bottom:15px;
+      text-shadow:0 0 20px rgba(212,175,55,0.5);
+    }
+
+    .hero-content p{
+      font-size:22px;
+      color:#ddd;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:linear-gradient(45deg,#d4af37,#f7d774);
+      color:#000;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.4s;
+      box-shadow:0 0 25px rgba(212,175,55,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+      box-shadow:0 0 40px rgba(212,175,55,0.7);
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      color:var(--gold);
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#bbb;
+    }
+
+    /* Glass Cards */
+    .glass{
+      background:var(--glass);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:22px;
+      transition:0.4s;
+    }
+
+    .glass:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(212,175,55,0.15);
+    }
+
+    /* About */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 0 30px rgba(212,175,55,0.25);
+    }
+
+    .about-content h3{
+      color:var(--gold);
+      font-size:34px;
+      margin-bottom:20px;
+    }
+
+    .about-content p{
+      line-height:1.9;
+      color:#ccc;
+    }
+
+    /* Popular Dishes */
+    .food-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .food-card{
+      overflow:hidden;
+      position:relative;
+    }
+
+    .food-card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+      border-radius:22px 22px 0 0;
+    }
+
+    .food-info{
+      padding:20px;
+    }
+
+    .food-info h3{
+      color:var(--gold);
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:22px;
+      font-weight:700;
+      color:#fff;
+    }
+
+    /* Menu */
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .menu-category{
+      padding:30px;
+    }
+
+    .menu-category h3{
+      color:var(--gold);
+      margin-bottom:25px;
+      font-size:28px;
+    }
+
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:16px;
+      border-bottom:1px dashed rgba(255,255,255,0.1);
+      padding-bottom:12px;
+      color:#ddd;
+    }
+
+    /* Catering */
+    .catering-box{
+      text-align:center;
+      padding:50px;
+      background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      border-radius:30px;
+    }
+
+    .catering-box h3{
+      color:var(--gold);
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    /* Reviews */
+    .reviews{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .review-card{
+      padding:30px;
+    }
+
+    .review-card i{
+      color:gold;
+      margin-bottom:15px;
+    }
+
+    .review-card p{
+      color:#ccc;
+      line-height:1.7;
+    }
+
+    .review-card h4{
+      margin-top:15px;
+      color:var(--gold);
+    }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-card{
+      padding:35px;
+    }
+
+    .contact-card h3{
+      color:var(--gold);
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    .contact-info{
+      margin-bottom:15px;
+      color:#ddd;
+    }
+
+    .contact-info i{
+      color:var(--gold);
+      margin-right:10px;
+    }
+
+    iframe{
+      width:100%;
+      border:none;
+      border-radius:22px;
+      height:350px;
+    }
+
+    /* Footer */
+    footer{
+      background:#000;
+      padding:40px 8%;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer h3{
+      color:var(--gold);
+      margin-bottom:15px;
+    }
+
+    .socials{
+      margin-top:20px;
+    }
+
+    .socials a{
+      color:#fff;
+      margin:0 12px;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      color:var(--gold);
+    }
+
+    /* WhatsApp */
+    .whatsapp{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:65px;
+      height:65px;
+      background:#25d366;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-size:32px;
+      z-index:9999;
+      text-decoration:none;
+      box-shadow:0 0 25px rgba(37,211,102,0.6);
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.8);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:99999;
+    }
+
+    .modal-content{
+      width:90%;
+      max-width:500px;
+      padding:40px;
+      border-radius:25px;
+      position:relative;
+    }
+
+    .modal-content h3{
+      color:var(--gold);
+      margin-bottom:20px;
+    }
+
+    .modal-content input,
+    .modal-content textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:15px;
+      background:#111;
+      border:none;
+      border-radius:12px;
+      color:#fff;
+    }
+
+    .close{
+      position:absolute;
+      top:20px;
+      right:20px;
+      cursor:pointer;
+      font-size:25px;
+    }
+
+    /* Responsive */
+    @media(max-width:991px){
+
+      .about,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content h1{
+        font-size:48px;
+      }
+
+      nav ul{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        width:250px;
+        flex-direction:column;
+        background:#111;
+        padding:30px;
+        transition:0.4s;
+      }
+
+      nav ul.active{
+        right:20px;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero-content h1{
+        font-size:36px;
+      }
+
+      .hero-content p{
+        font-size:18px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-ring"></div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Sheikh Sahab</div>
+
+  <ul id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#popular">Popular</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="menu-btn" id="menu-btn">
+    <i class="fa-solid fa-bars"></i>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-content" data-aos="zoom-in">
+    <h1>Royal Taste of Karachi</h1>
+    <p>Premium Biryani, BBQ & Karahi in Orangi Town Karachi</p>
+
+    <a href="#menu" class="btn">Explore Menu</a>
+    <a href="javascript:void(0)" class="btn" onclick="openModal()" style="margin-left:10px;">
+      Order Online
+    </a>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-title" data-aos="fade-up">
+    <h2>About Us</h2>
+    <p>Luxury Pakistani Dining Experience</p>
+  </div>
+
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop"
+    alt="Pakistani Food" data-aos="fade-right">
+
+    <div class="about-content" data-aos="fade-left">
+      <h3>Sheikh Sahab Restaurant</h3>
+      <p>
+        Located in Orangi Town 5 No Sector 11/E near ZMC Nadra Office Karachi,
+        Sheikh Sahab Restaurant delivers authentic Pakistani flavors with a
+        premium luxury dining experience. From aromatic biryanis to sizzling BBQ
+        and rich karahi dishes, every meal is crafted with royal taste and quality.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Dishes -->
+<section id="popular">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Popular Dishes</h2>
+    <p>Customer Favorites</p>
+  </div>
+
+  <div class="food-grid">
+
+    <div class="food-card glass" data-aos="zoom-in">
+      <img src="https://images.unsplash.com/photo-1701579231378-bd0c4f113fb9?q=80&w=1600&auto=format&fit=crop">
+      <div class="food-info">
+        <h3>Chicken Biryani</h3>
+        <div class="price">Rs 250</div>
+      </div>
+    </div>
+
+    <div class="food-card glass" data-aos="zoom-in">
+      <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=1600&auto=format&fit=crop">
+      <div class="food-info">
+        <h3>Chicken Karahi</h3>
+        <div class="price">Rs 950</div>
+      </div>
+    </div>
+
+    <div class="food-card glass" data-aos="zoom-in">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=1600&auto=format&fit=crop">
+      <div class="food-info">
+        <h3>Malai Boti</h3>
+        <div class="price">Rs 650</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Full Menu -->
+<section id="menu">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Full Menu</h2>
+    <p>Premium Taste with Affordable Prices</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Biryani</h3>
+
+      <div class="menu-item"><span>Chicken Biryani</span><span>Rs 250</span></div>
+      <div class="menu-item"><span>Beef Biryani</span><span>Rs 320</span></div>
+      <div class="menu-item"><span>White Biryani</span><span>Rs 350</span></div>
+      <div class="menu-item"><span>Matka Biryani</span><span>Rs 799</span></div>
+      <div class="menu-item"><span>1KG Chicken Biryani Daig</span><span>Rs 2000</span></div>
+      <div class="menu-item"><span>1KG Beef Biryani Daig</span><span>Rs 2500</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>BBQ</h3>
+
+      <div class="menu-item"><span>Chicken Tikka</span><span>Rs 520</span></div>
+      <div class="menu-item"><span>Malai Boti</span><span>Rs 650</span></div>
+      <div class="menu-item"><span>Behari Boti</span><span>Rs 720</span></div>
+      <div class="menu-item"><span>Seekh Kabab</span><span>Rs 350</span></div>
+      <div class="menu-item"><span>Chicken Reshmi Kabab</span><span>Rs 650</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Karahi</h3>
+
+      <div class="menu-item"><span>Chicken Karahi Half</span><span>Rs 950</span></div>
+      <div class="menu-item"><span>Chicken Karahi Full</span><span>Rs 1850</span></div>
+      <div class="menu-item"><span>Mutton Karahi Half</span><span>Rs 2200</span></div>
+      <div class="menu-item"><span>Mutton Karahi Full</span><span>Rs 4200</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Chinese</h3>
+
+      <div class="menu-item"><span>Chicken Manchurian</span><span>Rs 850</span></div>
+      <div class="menu-item"><span>Chicken Fried Rice</span><span>Rs 550</span></div>
+      <div class="menu-item"><span>Chowmein</span><span>Rs 650</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Fast Food</h3>
+
+      <div class="menu-item"><span>Zinger Burger</span><span>Rs 450</span></div>
+      <div class="menu-item"><span>Crispy Burger</span><span>Rs 380</span></div>
+      <div class="menu-item"><span>Club Sandwich</span><span>Rs 520</span></div>
+      <div class="menu-item"><span>Pizza Small</span><span>Rs 699</span></div>
+      <div class="menu-item"><span>Pizza Large</span><span>Rs 1499</span></div>
+      <div class="menu-item"><span>Loaded Fries</span><span>Rs 450</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Desi Food</h3>
+
+      <div class="menu-item"><span>Daal Chawal</span><span>Rs 250</span></div>
+      <div class="menu-item"><span>Chana Pulao</span><span>Rs 280</span></div>
+      <div class="menu-item"><span>Haleem</span><span>Rs 320</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Desserts</h3>
+
+      <div class="menu-item"><span>Matka Kulfi</span><span>Rs 250</span></div>
+      <div class="menu-item"><span>Ice Cream</span><span>Rs 180</span></div>
+    </div>
+
+    <div class="menu-category glass" data-aos="fade-up">
+      <h3>Drinks</h3>
+
+      <div class="menu-item"><span>Soft Drink Can</span><span>Rs 120</span></div>
+      <div class="menu-item"><span>Mineral Water</span><span>Rs 80</span></div>
+      <div class="menu-item"><span>Mint Margarita</span><span>Rs 220</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Catering -->
+<section id="catering">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Family Hall & Catering</h2>
+    <p>Perfect for Events & Gatherings</p>
+  </div>
+
+  <div class="catering-box glass" data-aos="zoom-in">
+    <h3>Premium Family Hall</h3>
+    <p>
+      Elegant environment for birthday parties, family dinners,
+      corporate events and catering services all over Karachi.
+    </p>
+  </div>
+</section>
+
+<!-- Delivery -->
+<section id="delivery">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Fast Delivery</h2>
+    <p>Fresh Food Delivered to Your Doorstep</p>
+  </div>
+
+  <div class="catering-box glass" data-aos="zoom-in">
+    <h3>Order on WhatsApp</h3>
+    <p>
+      Get hot and fresh food delivered quickly across nearby areas in Karachi.
+    </p>
+    <br>
+    <a href="https://wa.me/923343052802" class="btn">
+      <i class="fab fa-whatsapp"></i> Order Now
+    </a>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Customer Reviews</h2>
+    <p>What Our Customers Say</p>
+  </div>
+
+  <div class="reviews">
+
+    <div class="review-card glass" data-aos="fade-up">
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+
+      <p>
+        Best biryani in Orangi Town. Premium taste and amazing environment.
+      </p>
+
+      <h4>— Ahmed Raza</h4>
+    </div>
+
+    <div class="review-card glass" data-aos="fade-up">
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+
+      <p>
+        Their BBQ and karahi are absolutely delicious. Highly recommended.
+      </p>
+
+      <h4>— Sana Khan</h4>
+    </div>
+
+    <div class="review-card glass" data-aos="fade-up">
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+
+      <p>
+        Premium ambiance and quick service. Loved the Matka Biryani.
+      </p>
+
+      <h4>— Bilal Sheikh</h4>
+    </div>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Contact Us</h2>
+    <p>Visit Sheikh Sahab Restaurant</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card glass" data-aos="fade-right">
+      <h3>Restaurant Details</h3>
+
+      <div class="contact-info">
+        <i class="fas fa-location-dot"></i>
+        Orangi Town 5 No Sector 11/E near ZMC Nadra Office Karachi
+      </div>
+
+      <div class="contact-info">
+        <i class="fas fa-phone"></i>
+        0334-3052802
+      </div>
+
+      <div class="contact-info">
+        <i class="fas fa-phone"></i>
+        0370-30078733
+      </div>
+
+      <div class="contact-info">
+        <i class="fas fa-clock"></i>
+        Daily: 6 PM — 3 AM
+      </div>
+    </div>
+
+    <div data-aos="fade-left">
+      <iframe
+        src="https://maps.google.com/maps?q=orangi%20town%20karachi&t=&z=13&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <section id="instagram">
+
+<div class="container insta-section glass">
+
+<div class="insta-content">
+
+<div class="insta-icon">
+<i class="fab fa-instagram"></i>
+</div>
+
+<h2 class="section-title">
+Follow Us on Instagram
+</h2>
+
+<p>
+Stay updated with our latest dishes, BBQ nights,
+special offers and premium food experience.
+</p>
+
+<a href="https://www.instagram.com/sheikhsahabrestaurantofficial"
+target="_blank"
+class="insta-btn">
+
+<i class="fab fa-instagram"></i>
+@sheikhsahabrestaurantofficial
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+  <h3>Sheikh Sahab Restaurant</h3>
+  <p>Royal Taste of Karachi</p>
+
+  <div class="socials">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <br>
+
+  <p>
+    © 2026 Sheikh Sahab Restaurant. All Rights Reserved.
+  </p>
+</footer>
+
+<!-- WhatsApp Floating -->
+<a href="https://wa.me/923343052802" class="whatsapp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Order Modal -->
+<div class="modal" id="orderModal">
+  <div class="modal-content glass">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <h3>Order Online</h3>
+
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="Phone Number">
+    <textarea rows="4" placeholder="Enter Your Order"></textarea>
+
+    <button class="btn">Place Order</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+  // Loader
+  window.addEventListener("load", () => {
+    document.getElementById("loader").style.display = "none";
+  });
+
+  // AOS
+  AOS.init({
+    duration:1000,
+    once:true
+  });
+
+  // Mobile Menu
+  const menuBtn = document.getElementById("menu-btn");
+  const navLinks = document.getElementById("nav-links");
+
+  menuBtn.onclick = () => {
+    navLinks.classList.toggle("active");
+  }
+
+  // Modal
+  const modal = document.getElementById("orderModal");
+
+  function openModal(){
+    modal.style.display = "flex";
+  }
+
+  function closeModal(){
+    modal.style.display = "none";
+  }
+
+  window.onclick = function(e){
+    if(e.target == modal){
+      modal.style.display = "none";
+    }
+  }
+
+</script>
+
+</body>
+</html>
